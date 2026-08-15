@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Pièce cylindrique</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            margin: 0;
+        }
+
+        header {
+            background: #0d6efd;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        .container {
+            width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,.15);
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0d6efd;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0b5ed7;
+        }
+
+        .resultats {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 5px solid #0d6efd;
+        }
+
+        .resultats h2 {
+            color: #0d6efd;
+            margin-top: 0;
+        }
+
+        .retour {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #0d6efd;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .retour:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    Calcul d'une pièce cylindrique
+</header>
+
+<div class="container">
+
+    <form method="POST">
+
+        {% csrf_token %}
+
+        <label>Nom de la pièce</label>
+        <input type="text" name="nom_piece" required>
+
+        <label>Référence de la pièce</label>
+        <input type="text" name="reference" required>
+
+        <label>Rayon (mm)</label>
+        <input type="number" name="rayon" step="0.01" min="0" required>
+
+        <label>Hauteur (mm)</label>
+        <input type="number" name="hauteur" step="0.01" min="0" required>
+
+        <button type="submit">
+            Calculer
+        </button>
+
+    </form>
+
+
+    {% if volume %}
+
+    <div class="resultats">
+
+        <h2>Résultats</h2>
+
+        <p>
+            <strong>Nom de la pièce :</strong>
+            {{ nom_piece }}
+        </p>
+
+        <p>
+            <strong>Référence :</strong>
+            {{ reference }}
+        </p>
+
+        <p>
+            <strong>Volume :</strong>
+            {{ volume }} mm³
+        </p>
+
+        <p>
+            <strong>Surface totale :</strong>
+            {{ surface }} mm²
+        </p>
+
+    </div>
+
+    {% endif %}
+
+
+    <a href="{% url 'dashboard' %}" class="retour">
+        ← Retour au tableau de bord
+    </a>
+
+</div>
+
+</body>
+</html>

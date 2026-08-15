@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier une pièce</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            margin:0;
+        }
+
+        header{
+            background:#0d6efd;
+            color:white;
+            padding:20px;
+            text-align:center;
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .container{
+            width:500px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,.15);
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:8px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#0d6efd;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>Modifier une pièce</header>
+
+<div class="container">
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Nom de la pièce</label>
+    <input type="text" name="nom_piece" value="{{ piece.nom_piece }}">
+
+    <label>Référence</label>
+    <input type="text" name="reference" value="{{ piece.reference }}">
+
+    <label>Longueur</label>
+    <input type="number" step="0.01" name="longueur" value="{{ piece.longueur }}">
+
+    <label>Largeur</label>
+    <input type="number" step="0.01" name="largeur" value="{{ piece.largeur }}">
+
+    <label>Hauteur</label>
+    <input type="number" step="0.01" name="hauteur" value="{{ piece.hauteur }}">
+
+    <button type="submit">Enregistrer les modifications</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,149 @@
+ <!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historique des pièces</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            margin:0;
+        }
+
+        header{
+            background:#0d6efd;
+            color:white;
+            text-align:center;
+            padding:20px;
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .container{
+            width:95%;
+            margin:30px auto;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+            box-shadow:0 5px 15px rgba(0,0,0,.1);
+        }
+
+        th{
+            background:#0d6efd;
+            color:white;
+            padding:12px;
+        }
+
+        td{
+            padding:10px;
+            border-bottom:1px solid #ddd;
+            text-align:center;
+        }
+
+        tr:hover{
+            background:#f1f1f1;
+        }
+
+        .btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:10px 20px;
+            background:#0d6efd;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+        .btn:hover{
+            background:#0b5ed7;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+Historique des pièces
+</header>
+
+<div class="container">
+    <a href="{% url 'export_pdf_prismatique' %}" class="btn">
+    📄 Exporter en PDF
+</a>
+
+    <form method="GET" style="margin-bottom:20px;">
+
+    <input
+        type="text"
+        name="recherche"
+        placeholder="Rechercher par nom ou référence..."
+        value="{{ recherche }}"
+        style="
+            padding:10px;
+            width:300px;
+            border:1px solid #ccc;
+            border-radius:8px;
+        ">
+
+    <button
+        type="submit"
+        class="btn">
+        Rechercher
+    </button>
+
+</form>
+
+<table>
+    <tr>
+        <th>Nom</th>
+        <th>Référence</th>
+        <th>Longueur</th>
+        <th>Largeur</th>
+        <th>Hauteur</th>
+        <th>Volume</th>
+        <th>Surface</th>
+        <th>Date</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for piece in pieces %}
+    <tr>
+        <td>{{ piece.nom_piece }}</td>
+        <td>{{ piece.reference }}</td>
+        <td>{{ piece.longueur }}</td>
+        <td>{{ piece.largeur }}</td>
+        <td>{{ piece.hauteur }}</td>
+        <td>{{ piece.volume }}</td>
+        <td>{{ piece.surface }}</td>
+        <td>{{ piece.date_creation }}</td>
+
+<td>
+    <a href="{% url 'modifier_piece' piece.id %}" class="btn">
+        Modifier
+    </a>
+
+    <a href="{% url 'supprimer_piece' piece.id %}" class="btn">
+        Supprimer
+    </a>
+</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="9">Aucune pièce enregistrée.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'dashboard' %}" class="btn">
+    Retour au tableau de bord
+</a>
+
+</div>
+
+</body>
+</html>

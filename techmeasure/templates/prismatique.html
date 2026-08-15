@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pièce prismatique</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#f4f6f9;
+            margin:0;
+        }
+
+        header{
+            background:#0d6efd;
+            color:white;
+            text-align:center;
+            padding:20px;
+            font-size:28px;
+            font-weight:bold;
+        }
+
+        .container{
+            width:500px;
+            margin:40px auto;
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 5px 15px rgba(0,0,0,.15);
+        }
+
+        input{
+            width:100%;
+            padding:12px;
+            margin-bottom:15px;
+            border:1px solid #ccc;
+            border-radius:8px;
+            font-size:16px;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            background:#0d6efd;
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:18px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#0b5ed7;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+Calcul d'une pièce prismatique
+</header>
+
+<div class="container">
+
+<form method="POST">
+
+    {% csrf_token %}
+    <label>Nom de la pièce</label>
+    <input type="text" name="nom_piece" required>
+
+    <label>Référence de la pièce</label>
+    <input type="text" name="reference" required>
+
+    <label>Longueur (mm)</label>
+    <input type="number" name="longueur" step="0.01" required>
+
+    <label>Largeur (mm)</label>
+    <input type="number" name="largeur" step="0.01" required>
+
+    <label>Hauteur (mm)</label>
+    <input type="number" name="hauteur" step="0.01" required>
+
+    <button type="submit">Calculer</button>
+
+</form>
+
+{% if volume %}
+
+<hr>
+
+<h2>Résultats</h2>
+
+<p><strong>Nom de la pièce :</strong> {{ nom_piece }}</p>
+<p><strong>Référence :</strong> {{ reference }}</p>
+
+<p><strong>Volume :</strong> {{ volume }} mm³</p>
+
+<p><strong>Surface totale :</strong> {{ surface }} mm²</p>
+
+{% endif %}
+</div>
+
+{% if volume %}
+<h3>Résultat du calcul</h3>
+
+<p>Volume : {{ volume }} mm³</p>
+
+<p>Surface : {{ surface }} mm²</p>
+
+{% endif %}
+
+</body>
+</html>
